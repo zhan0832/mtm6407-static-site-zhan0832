@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = await getCollection('projects');
+console.log(projects);
+---
+
+<MainLayout title="Projects | Yan Zhang Portfolio">
+
+  <section
+    class="flex min-h-[40vh] flex-col items-center justify-center py-16 text-center"
+  >
+    <p
+      class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#B56E5A]"
+    >
+      Selected Work
+    </p>
+
+    <h1 class="text-4xl font-bold md:text-5xl lg:text-6xl">
+      My Projects
+    </h1>
+
+    <p class="mt-6 max-w-2xl leading-8 text-[#F7F4EF]/70 md:text-lg">
+      A collection of graphic design and UX/UI projects that explore visual
+      storytelling, user experience, and thoughtful design solutions.
+    </p>
+  </section>
+
+  <section class="grid gap-8 pb-24 md:grid-cols-2">
+    {
+      projects.map((p) => (
+        <ProjectCard
+          title={p.data.title}
+          description={p.data.description}
+          category={`${p.data.category} · ${p.data.projectType}`}
+          image={p.data.cover}
+          imageAlt={`${p.data.title} project preview`}
+          href={`/projects/${p.id}`}
+        />
+      ))
+    }
+  </section>
+</MainLayout>

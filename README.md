@@ -1,4 +1,11 @@
-# mtm6407-static-site-zhan0832
-Name: Yan Zhang  
-Student Number: 041125831 
-Static Site Generator: Astro
+# Personal Interest Static Site
+
+## Student Information
+
+- Name: Yan Zhang
+- Student Number: 你的学号
+- Static Site Generator: Astro
+
+## Project Description
+
+This project is a static website created with Astro. The site focuses on Portfolio

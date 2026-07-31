@@ -1,0 +1,54 @@
+---
+import Image from 'astro/components/Image.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../assets/hero.svg';
+---
+
+<MainLayout title="Yan Zhang | UX/UI Designer and Front-End Developer">
+  <section
+    class="flex min-h-[80vh] flex-col items-center justify-center gap-12 md:flex-row"
+  >
+    <!-- Left -->
+    <div class="flex justify-center md:w-1/2">
+      <Image
+        src={Hero}
+        alt="Illustration of Yan Zhang"
+        width={450}
+        height={450}
+        class="w-full max-w-md"
+      />
+    </div>
+
+    <!-- Right -->
+    <div class="text-center md:w-1/2 md:text-left">
+      <p class="mb-4 text-sm uppercase tracking-[0.2em] text-[#B56E5A]">
+        UX/UI Designer · Front-End Developer
+      </p>
+
+      <h1 class="text-5xl font-bold leading-tight lg:text-6xl">
+        Hi, I'm Yan Zhang. I create thoughtful digital experiences through design and code.
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-8 text-[#F7F4EF]/80">
+        I am an Interactive Media Design student based in Ottawa, focused on
+        UX/UI design, responsive interfaces, and front-end development.
+      </p>
+
+      <div class="mt-8 flex justify-center gap-4 md:justify-start">
+        <a
+          href="/projects"
+          class="rounded-full bg-[#B56E5A] px-6 py-3 font-semibold text-[#F7F4EF] hover:opacity-80"
+        >
+          View Projects
+        </a>
+
+        <a
+          href="/contact"
+          class="rounded-full border border-[#F7F4EF] px-6 py-3 font-semibold hover:bg-[#F7F4EF] hover:text-[#222222]"
+        >
+          Contact Me
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

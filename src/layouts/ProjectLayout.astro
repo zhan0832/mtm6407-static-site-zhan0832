@@ -1,0 +1,89 @@
+---
+import MainLayout from './MainLayout.astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  projectType: string;
+  year: string;
+  cover: ImageMetadata;
+  tools: string[];
+}
+
+const {
+  title,
+  description,
+  category,
+  projectType,
+  year,
+  cover,
+  tools,
+} = Astro.props;
+---
+
+<MainLayout title={`${title} | Yan Zhang`}>
+  <article class="mx-auto max-w-5xl py-16">
+
+    <header class="text-center">
+      <p
+        class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#B56E5A]"
+      >
+        {category}
+      </p>
+
+      <h1 class="text-4xl font-bold md:text-5xl">
+        {title}
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-2xl leading-8 text-[#F7F4EF]/70">
+        {description}
+      </p>
+    </header>
+
+   
+    <div class="mt-12 overflow-hidden rounded-3xl">
+      <Image
+        src={cover}
+        alt={title}
+        class="w-full object-cover"
+      />
+    </div>
+    <section
+      class="mt-12 grid gap-8 rounded-3xl border border-[#F7F4EF]/10 bg-[#F7F4EF]/5 p-8 md:grid-cols-3"
+    >
+      <div>
+        <h2 class="mb-2 text-sm uppercase tracking-wider text-[#B56E5A]">
+          Type
+        </h2>
+        <p>{projectType}</p>
+      </div>
+
+      <div>
+        <h2 class="mb-2 text-sm uppercase tracking-wider text-[#B56E5A]">
+          Year
+        </h2>
+        <p>{year}</p>
+      </div>
+
+      <div>
+        <h2 class="mb-2 text-sm uppercase tracking-wider text-[#B56E5A]">
+          Tools
+        </h2>
+
+        <ul class="space-y-1">
+          {tools.map((tool) => (
+            <li>{tool}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section
+      class="prose prose-invert mx-auto mt-16 max-w-none prose-headings:text-[#F7F4EF] prose-p:text-[#F7F4EF]/80"
+    >
+      <slot />
+    </section>
+  </article>
+</MainLayout>

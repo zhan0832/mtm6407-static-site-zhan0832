@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<article
+  class="rounded-2xl border border-[#F7F4EF]/10 bg-[#F7F4EF]/5 p-7 transition duration-300 hover:-translate-y-1 hover:border-[#B56E5A]/70"
+>
+  <h3 class="mb-4 text-xl font-bold text-[#B56E5A]">
+    {title}
+  </h3>
+
+  <p class="leading-7 text-[#F7F4EF]/70">
+    {description}
+  </p>
+</article>

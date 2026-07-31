@@ -1,0 +1,29 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta  name="description"
+      content="Yan Zhang's UX/UI design and front-end development portfolio." />
+		<title>{title}</title>
+  </head>
+
+  <body class="bg-[#222222] text-[#F7F4EF] mx-auto">
+    <Header />
+
+    <main class="container mx-auto px-6 min-h-screen">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

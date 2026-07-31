@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  href: string;
+}
+
+const {
+  title,
+  description,
+  category,
+  image,
+  imageAlt,
+  href,
+} = Astro.props;
+---
+
+<article
+  class="group overflow-hidden rounded-3xl border border-[#F7F4EF]/10 bg-[#F7F4EF]/5 transition hover:-translate-y-1 hover:border-[#B56E5A]/60"
+>
+  <a href={href} class="block">
+    <div class="overflow-hidden">
+      <Image
+        src={image}
+        alt={imageAlt}
+        class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
+      />
+    </div>
+
+    <div class="p-6 md:p-8">
+      <p
+        class="mb-3 text-sm font-semibold uppercase tracking-[0.15em] text-[#B56E5A]"
+      >
+        {category}
+      </p>
+
+      <h2 class="text-2xl font-bold md:text-3xl">
+        {title}
+      </h2>
+
+      <p class="mt-4 leading-7 text-[#F7F4EF]/70">
+        {description}
+      </p>
+
+      <span
+        class="mt-6 inline-flex items-center gap-2 font-semibold text-[#B56E5A]"
+      >
+        View Project
+        <span
+          aria-hidden="true"
+          class="transition-transform group-hover:translate-x-1"
+        >
+          →
+        </span>
+      </span>
+    </div>
+  </a>
+</article>
