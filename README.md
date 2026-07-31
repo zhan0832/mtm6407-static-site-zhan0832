@@ -1,9 +1,9 @@
-# Personal Interest Static Site
+# Portfolio Interest Static Site
 
 ## Student Information
 
 - Name: Yan Zhang
-- Student Number: 你的学号
+- Student Number: 041125831
 - Static Site Generator: Astro
 
 ## Project Description
